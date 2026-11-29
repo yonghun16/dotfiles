@@ -160,19 +160,22 @@ map("n", "<leader>k", function()
   vim.cmd "Outline"
 end, { desc = "toggle Outline" })
 
--- CodeDiff (left side)
+-- CodeDiff (overscreen)
 map("n", "<leader>K", function()
   vim.cmd "CodeDiff"
 end, { desc = "toggle CodeDiff" })
 
--- Terminal (bottom side)
-map({ "n", "t" }, "<leader>j", function()
-  vim.cmd "ToggleTerm size=10 direction=horizontal"
-end, { desc = "Terminal (bottom)" })
+-- Tmux split-stash (bottom side)
+vim.keymap.set("n", "<leader>j", function()
+  vim.fn.system { vim.fn.expand "~/.config/nvim/pane-toggle", "split-stash", "v", vim.fn.getcwd() }
+  vim.cmd "redraw!"
+end, { desc = "toggle Splits-stash" })
 
--- AI Chat (right side)
-map("n", "<leader>l", "<cmd>CodeCompanionChat Toggle<CR>", { desc = "toggle CodeCompanionChat" })
-map("v", "<leader>l", "<cmd>CodeCompanionChat Add<CR>", { desc = "CodeCompanion Inline" })
+-- Tmux vertical-stash (right side)
+vim.keymap.set("n", "<leader>l", function()
+  vim.fn.system { vim.fn.expand "~/.config/nvim/pane-toggle", "vertical-stash", "h", vim.fn.getcwd() }
+  vim.cmd "redraw!"
+end, { desc = "toggle Vertical-stash" })
 
 -- Terminal (floating)
 map({ "n", "t" }, "<leader><leader>", function()
