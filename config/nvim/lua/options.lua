@@ -47,6 +47,8 @@ vim.opt.foldlevel = 99
 vim.opt.clipboard = "unnamedplus"
 vim.opt.updatetime = 200
 vim.opt.wrap = false
+vim.opt.autoread = true
+vim.opt.updatetime = 1000
 
 -- ================================================================
 -- Functions
