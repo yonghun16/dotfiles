@@ -1,7 +1,7 @@
 require "nvchad.mappings"
 
 -- ================================================================
--- Environment
+-- Environment (local, del mappings, terminal mappings)
 -- ================================================================
 local map = vim.keymap.set
 local api = require "nvim-tree.api"
@@ -10,9 +10,6 @@ local osc52 = require "vim.ui.clipboard.osc52"
 local dap = require "dap"
 local dapui = require "dapui"
 
--- ================================================================
--- Remove NvChad Default Keymaps
--- ================================================================
 del("n", "<A-i>")
 del("n", "<A-h>")
 del("n", "<A-v>")
@@ -20,6 +17,19 @@ del("t", "<A-i>")
 del("t", "<A-h>")
 del("t", "<A-v>")
 del("n", "<leader>e") -- nvimtree focus window
+
+map("i", "<C-h>", "<BS>")
+map("i", "<C-f>", "<Right>")
+map("i", "<C-b>", "<Left>")
+map("i", "<C-a>", "<C-\\><C-o>^")
+map("i", "<C-e>", "<C-\\><C-o>$")
+map("i", "<C-d>", "<Del>")
+map("i", "<C-u>", "<C-\\><C-o>d^")
+map("i", "<C-w>", "<C-\\><C-o>dB")
+map("i", "<C-k>", "<C-\\><C-o>d$")
+map("i", "<C-CR>", "<Esc>o")
+map("i", "<C-j>", "<CR>")
+map("i", "<C-s>", "<Esc><C-s>")
 
 -- ================================================================
 -- Editor Mappings
@@ -69,6 +79,14 @@ end, { desc = "See Diagnostics message" })
 -- Signature
 map("n", "gK", vim.lsp.buf.signature_help)
 
+-- Neogen (Create Code Annotation)
+map("n", "<leader>ca", ":Neogen<CR>", { desc = "Create code Annotation", silent = true })
+
+-- which-key (Mapping Overview)
+map("n", "<leader>m", function()
+  vim.cmd "WhichKey <leader>"
+end, { desc = "mapping overview (which-key)" })
+
 -- Toggle FoldColumn
 map("n", "<leader>tf", ToggleFoldColumn, { desc = "toggle FoldColumn" })
 
@@ -83,21 +101,13 @@ map(
 -- Toggle line wrap
 map("n", "<leader>tw", ToggleWrap, { desc = "Toggle line wrap" })
 
--- ================================================================
--- Apply Terminal Keybindings in INSERT Mode
--- ================================================================
-map("i", "<C-h>", "<BS>")
-map("i", "<C-f>", "<Right>")
-map("i", "<C-b>", "<Left>")
-map("i", "<C-a>", "<C-\\><C-o>^")
-map("i", "<C-e>", "<C-\\><C-o>$")
-map("i", "<C-d>", "<Del>")
-map("i", "<C-u>", "<C-\\><C-o>d^")
-map("i", "<C-w>", "<C-\\><C-o>dB")
-map("i", "<C-k>", "<C-\\><C-o>d$")
-map("i", "<C-CR>", "<Esc>o")
-map("i", "<C-j>", "<CR>")
-map("i", "<C-s>", "<Esc><C-s>")
+-- Toggle Copilot (AI Auto completion)
+map("n", "<leader>ta", "<cmd>lua ToggleAIAutoComplete()<CR>", { desc = "toggle AI code completion" })
+
+-- Toggle Markdown Preview
+map("n", "<leader>tm", "<cmd>RenderMarkdown toggle<CR>", {
+  desc = "Toggle Markdown Render",
+})
 
 -- ================================================================
 -- Moving (Cursor, Screen, Block, Tab, Splits)
@@ -140,23 +150,7 @@ map("t", "<C-w>k", "<C-\\><C-n><C-w>k")
 map("t", "<C-w>l", "<C-\\><C-n><C-w>l")
 
 -- ================================================================
--- Editors
--- ================================================================
--- Neogen (Create Code Annotation)
-map("n", "<leader>ca", ":Neogen<CR>", { desc = "Create code Annotation", silent = true })
-
--- which-key (Mapping Overview)
-map("n", "<leader>m", function()
-  vim.cmd "WhichKey <leader>"
-end, { desc = "mapping overview (which-key)" })
-
--- Markdown Preview
-map("n", "<leader>tm", "<cmd>RenderMarkdown toggle<CR>", {
-  desc = "Toggle Markdown Render",
-})
-
--- ================================================================
--- Sidebars & Editors
+-- Sidebars & Floating Windows
 -- ================================================================
 -- Nvimtree
 map("n", "<leader>h", function()
@@ -192,7 +186,7 @@ map("n", "<leader><ESC>", function()
 end, { desc = "toggle Nvdash" })
 
 -- ================================================================
--- Finder (fzf-lua)
+-- fzf-lua (Finder)
 -- ================================================================
 -- Find Files
 map("n", "<leader>ff", function()
@@ -223,56 +217,6 @@ end, { desc = "fzf Find Symbols" })
 map("n", "<leader>fd", function()
   require("fzf-lua").lsp_definitions()
 end, { desc = "fzf Find Definition" })
-
--- ================================================================
--- AI Auto Completion (Copilot)
--- ================================================================
-local suggestion = require "copilot.suggestion"
-
--- 자동 표시 켜기/끄기 (현재 버퍼)
-map("n", "<leader>ta", "<cmd>lua ToggleAIAutoComplete()<CR>", { desc = "toggle AI code completion" })
-
--- Tab: 메뉴가 열려 있으면 메뉴 이동, 제안이 보이면 수락, 아니면 일반 Tab
-map("i", "<Tab>", function()
-  if vim.fn.pumvisible() == 1 then
-    vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<C-n>", true, true, true), "n", false)
-  elseif suggestion.is_visible() then
-    suggestion.accept()
-  else
-    vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Tab>", true, true, true), "n", false)
-  end
-end, { silent = true, desc = "Tab: menu / Copilot accept" })
-
--- 다음 줄 수락
-map("i", "<M-e>", function()
-  suggestion.accept_line()
-end, { silent = true, desc = "Copilot accept line" })
-
--- 다음 단어 수락
-map("i", "<M-w>", function()
-  suggestion.accept_word()
-end, { silent = true, desc = "Copilot accept word" })
-
--- 다음 제안 보기
-map("i", "<M-[>", function()
-  suggestion.next()
-end, { silent = true, desc = "Copilot next suggestion" })
-
--- 이전 제안 보기
-map("i", "<M-]>", function()
-  suggestion.prev()
-end, { silent = true, desc = "Copilot previous suggestion" })
-
--- 제안 거부
-map("i", "<M-x>", function()
-  suggestion.dismiss()
-end, { silent = true, desc = "Copilot dismiss" })
-
--- Restore Jump Forward
-map("n", "<C-i>", "<C-i>", { noremap = true, silent = true })
-
--- Restore Jump Forward (점프 앞으로 가기 복구)
-map("n", "<C-i>", "<C-i>", { noremap = true, silent = true })
 
 -- ================================================================
 -- nvim-dap (Debugger)

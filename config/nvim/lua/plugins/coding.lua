@@ -29,10 +29,9 @@ local plugins = {
     "hrsh7th/nvim-cmp",
     event = "InsertEnter",
     opts = function(_, opts)
-      if opts.mapping then
-        opts.mapping["<Tab>"] = nil
-        opts.mapping["<S-Tab>"] = nil
-      end
+      opts.mapping["<Tab>"] = nil
+      opts.mapping["<S-Tab>"] = nil
+      return opts
     end,
   },
 
