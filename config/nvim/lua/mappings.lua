@@ -140,53 +140,8 @@ map("t", "<C-w>k", "<C-\\><C-n><C-w>k")
 map("t", "<C-w>l", "<C-\\><C-n><C-w>l")
 
 -- ================================================================
--- Sidebars & Editors
+-- Editors
 -- ================================================================
--- Nvimtree (left side)
-map("n", "<leader>h", function()
-  vim.cmd "OutlineClose"
-  vim.cmd "NvimTreeToggle"
-end, { desc = "toggle Explorer (NvimTree)" })
-
--- Nvimtree current path (left side)
-map("n", "<leader>H", function()
-  vim.cmd "OutlineClose"
-  api.tree.find_file { open = true, focus = true }
-end, { desc = "find current path (NvimTree)" })
-
--- Outline (left side)
-map("n", "<leader>k", function()
-  vim.cmd "NvimTreeClose"
-  vim.cmd "Outline"
-end, { desc = "toggle Outline" })
-
--- CodeDiff (overscreen)
-map("n", "<leader>K", function()
-  vim.cmd "CodeDiff"
-end, { desc = "toggle CodeDiff" })
-
--- Tmux split-stash (bottom side)
-vim.keymap.set("n", "<leader>j", function()
-  vim.fn.system { vim.fn.expand "~/.config/nvim/pane-toggle", "split-stash", "v", vim.fn.getcwd() }
-  vim.cmd "redraw!"
-end, { desc = "toggle Splits-stash" })
-
--- Tmux vertical-stash (right side)
-vim.keymap.set("n", "<leader>l", function()
-  vim.fn.system { vim.fn.expand "~/.config/nvim/pane-toggle", "vertical-stash", "h", vim.fn.getcwd() }
-  vim.cmd "redraw!"
-end, { desc = "toggle Vertical-stash" })
-
--- Terminal (floating)
-map({ "n", "t" }, "<leader><leader>", function()
-  vim.cmd "ToggleTerm direction=float"
-end, { desc = "Terminal (floating)" })
-
--- NvDash
-map("n", "<leader><ESC>", function()
-  vim.cmd "Nvdash"
-end, { desc = "toggle Nvdash" })
-
 -- Neogen (Create Code Annotation)
 map("n", "<leader>ca", ":Neogen<CR>", { desc = "Create code Annotation", silent = true })
 
@@ -201,7 +156,43 @@ map("n", "<leader>tm", "<cmd>RenderMarkdown toggle<CR>", {
 })
 
 -- ================================================================
--- fzf-lua (Finder)
+-- Sidebars & Editors
+-- ================================================================
+-- Nvimtree
+map("n", "<leader>h", function()
+  vim.cmd "OutlineClose"
+  vim.cmd "NvimTreeToggle"
+end, { desc = "toggle Explorer (NvimTree)" })
+
+-- Nvimtree (current path)
+map("n", "<leader>j", function()
+  vim.cmd "OutlineClose"
+  api.tree.find_file { open = true, focus = true }
+end, { desc = "find current path (NvimTree)" })
+
+-- Outline
+map("n", "<leader>k", function()
+  vim.cmd "NvimTreeClose"
+  vim.cmd "Outline"
+end, { desc = "toggle Outline" })
+
+-- CodeDiff
+map("n", "<leader>l", function()
+  vim.cmd "CodeDiff"
+end, { desc = "toggle CodeDiff" })
+
+-- ToggleTerm
+map({ "n", "t" }, "<leader><leader>", function()
+  vim.cmd "ToggleTerm direction=float"
+end, { desc = "Terminal (floating)" })
+
+-- NvDash
+map("n", "<leader><ESC>", function()
+  vim.cmd "Nvdash"
+end, { desc = "toggle Nvdash" })
+
+-- ================================================================
+-- Finder (fzf-lua)
 -- ================================================================
 -- Find Files
 map("n", "<leader>ff", function()
@@ -234,47 +225,51 @@ map("n", "<leader>fd", function()
 end, { desc = "fzf Find Definition" })
 
 -- ================================================================
--- Codeium (AI Auto Completion)
+-- AI Auto Completion (Copilot)
 -- ================================================================
--- Toggle AI Auto Completion (AI 자동완성 켜기/끄기)
+local suggestion = require "copilot.suggestion"
+
+-- 자동 표시 켜기/끄기 (현재 버퍼)
 map("n", "<leader>ta", "<cmd>lua ToggleAIAutoComplete()<CR>", { desc = "toggle AI code completion" })
 
--- Navigate completion menu (자동완성 메뉴 이동)
-vim.api.nvim_set_keymap("i", "<Tab>", 'pumvisible() ? "\\<C-n>" : "\\<Tab>"', { noremap = true, expr = true })
+-- Tab: 메뉴가 열려 있으면 메뉴 이동, 제안이 보이면 수락, 아니면 일반 Tab
+map("i", "<Tab>", function()
+  if vim.fn.pumvisible() == 1 then
+    vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<C-n>", true, true, true), "n", false)
+  elseif suggestion.is_visible() then
+    suggestion.accept()
+  else
+    vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Tab>", true, true, true), "n", false)
+  end
+end, { silent = true, desc = "Tab: menu / Copilot accept" })
 
--- Accept Codeium suggestion (Codeium 제안 수락)
-map("i", "<Tab>", "codeium#Accept()", { expr = true, silent = true, nowait = true, desc = "Accept Codeium suggestion" })
+-- 다음 줄 수락
+map("i", "<M-e>", function()
+  suggestion.accept_line()
+end, { silent = true, desc = "Copilot accept line" })
 
--- Accept next line (다음 줄만 수락)
-map(
-  "i",
-  "<C-;>",
-  "codeium#AcceptNextLine()",
-  { expr = true, silent = true, nowait = true, desc = "Accept next line from Codeium" }
-)
+-- 다음 단어 수락
+map("i", "<M-w>", function()
+  suggestion.accept_word()
+end, { silent = true, desc = "Copilot accept word" })
 
--- Accept next word (다음 단어만 수락)
-map(
-  "i",
-  "<C-'>",
-  "codeium#AcceptNextWord()",
-  { expr = true, silent = true, nowait = true, desc = "Accept next word from Codeium" }
-)
+-- 다음 제안 보기
+map("i", "<M-[>", function()
+  suggestion.next()
+end, { silent = true, desc = "Copilot next suggestion" })
 
--- Cycle next suggestion (다음 제안 보기)
-map("i", "<C-.>", function()
-  vim.cmd "call codeium#CycleCompletions(1)"
-end, { silent = true, desc = "Cycle Codeium completions forward" })
+-- 이전 제안 보기
+map("i", "<M-]>", function()
+  suggestion.prev()
+end, { silent = true, desc = "Copilot previous suggestion" })
 
--- Cycle previous suggestion (이전 제안 보기)
-map("i", "<C-,>", function() -- Cycle completions
-  vim.cmd "call codeium#CycleCompletions(-1)"
-end, { silent = true, desc = "Cycle Codeium completions backward" })
+-- 제안 거부
+map("i", "<M-x>", function()
+  suggestion.dismiss()
+end, { silent = true, desc = "Copilot dismiss" })
 
--- Clear suggestion (제안 지우기)
-map("i", "<C-x>", function() -- Clear completions
-  vim.cmd "call codeium#Clear()"
-end, { silent = true, desc = "Clear Codeium suggestion" })
+-- Restore Jump Forward
+map("n", "<C-i>", "<C-i>", { noremap = true, silent = true })
 
 -- Restore Jump Forward (점프 앞으로 가기 복구)
 map("n", "<C-i>", "<C-i>", { noremap = true, silent = true })
@@ -282,10 +277,10 @@ map("n", "<C-i>", "<C-i>", { noremap = true, silent = true })
 -- ================================================================
 -- nvim-dap (Debugger)
 -- ================================================================
--- debug: toggle breakpoint (중단점 설정/해제)
+-- Debug: toggle breakpoint (중단점 설정/해제)
 map("n", "<leader>z", dap.toggle_breakpoint, { desc = "Debug: Toggle Breakpoint" })
 
--- debug: start or continue debugging (디버깅 시작 또는 계속 진행)
+-- Debug: start or continue debugging (디버깅 시작 또는 계속 진행)
 map("n", "<leader><SPACE>", dap.continue, { desc = "Debug: Continue" })
 
 -- Debug: conditional Breakpoint (조건부 중단점 설정 - 조건이 참일 때만 멈춤)
@@ -309,7 +304,7 @@ map("n", "<leader>dq", dap.terminate, { desc = "Debug: Quit" })
 map("n", "<leader>du", dapui.toggle, { desc = "Debug: Toggle UI" })
 
 -- ================================================================
--- codediff (코드 비교)
+-- codediff
 -- ================================================================
 -- debug: toggle breakpoint (중단점 설정/해제)
 -- g?  도움말
