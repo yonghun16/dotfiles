@@ -50,29 +50,6 @@ local plugins = {
     },
     event = "VeryLazy",
 
-    init = function()
-      -- Ollama 서버 자동 실행
-      vim.fn.jobstart("pgrep -f 'ollama serve' >/dev/null || ollama serve", {
-        detach = true,
-      })
-
-      -- CodeCompanion 종료 시 모델 메모리 해제
-      vim.api.nvim_create_autocmd("User", {
-        pattern = "CodeCompanionChatClosed",
-        callback = function()
-          vim.fn.jobstart(
-            [[
-            ollama ps | grep qwen3-coder:30b >/dev/null &&
-            ollama stop qwen3-coder:30b
-          ]],
-            {
-              detach = true,
-            }
-          )
-        end,
-      })
-    end,
-
     opts = {
       display = {
         chat = {
