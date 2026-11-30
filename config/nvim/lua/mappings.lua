@@ -159,21 +159,25 @@ map("n", "<leader>h", function()
 end, { desc = "toggle Explorer (NvimTree)" })
 
 -- Nvimtree (current path)
-map("n", "<leader>j", function()
+map("n", "<leader>H", function()
   vim.cmd "OutlineClose"
   api.tree.find_file { open = true, focus = true }
 end, { desc = "find current path (NvimTree)" })
 
 -- Outline
-map("n", "<leader>k", function()
+map("n", "<leader>j", function()
   vim.cmd "NvimTreeClose"
   vim.cmd "Outline"
 end, { desc = "toggle Outline" })
 
 -- CodeDiff
-map("n", "<leader>l", function()
+map("n", "<leader>k", function()
   vim.cmd "CodeDiff"
 end, { desc = "toggle CodeDiff" })
+
+-- CodeCompanion
+map("n", "<leader>l", "<cmd>CodeCompanionChat Toggle<CR>", { desc = "toggle CodeCompanionChat" })
+map("v", "<leader>l", "<cmd>CodeCompanionChat Add<CR>", { desc = "CodeCompanion Inline" })
 
 -- ToggleTerm
 map({ "n", "t" }, "<leader><leader>", function()
