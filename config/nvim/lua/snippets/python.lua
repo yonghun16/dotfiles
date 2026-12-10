@@ -27,7 +27,6 @@ def get_input_data() ->> tuple:
 # ⚙️ Logic
 def solution(data: tuple):
     pass
-    <>
 
 # 📤 Output
 def print_result(result) ->> None:
@@ -39,6 +38,7 @@ if __name__ == "__main__":
     data = get_input_data()
     result = solution(data)
     print_result(result)
+
 ]],
   },
   h.file_header { comment = "hash" },

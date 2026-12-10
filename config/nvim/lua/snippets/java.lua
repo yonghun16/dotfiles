@@ -25,13 +25,13 @@ public class Main {
         // for (int i = 0; i << n; i++) a.add(Integer.parseInt(st.nextToken()));
 
         /* ⚙️ Logic */
-        <>
 
         /* 🚀 Output */
         // sb.append(ans).append('\n');
         System.out.print(sb);
     }
 }
+
 ]],
   },
   h.file_header(),

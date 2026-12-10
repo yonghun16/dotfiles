@@ -6,29 +6,31 @@ return {
     tag = "TypeScript",
     body = [[
 
-declare var require: any;
-const fs: any = require("fs") as any;
+import * as fs from "fs";
 
 const filePath: string = fs.existsSync("./input_test.txt")
   ? "./input_test.txt"
   : "/dev/stdin";
 
-const input: string[] = fs.readFileSync(filePath, "utf-8").trim().split(/\n+/);
+const input: string[] = fs
+  .readFileSync(filePath, "utf-8")
+  .trim()
+  .split(/\r?\n+/);
 
 /* 📥 Input */
-const getInputData = () =>> {
-  let idx: number = 0;
+type InputData = {};
+
+const getInputData = (lines: string[]): InputData =>> {
   return {};
 };
 
 /* ⚙️ Logic */
-const solution = (data: ReturnType<<typeof getInputData>>) =>> {
-  return undefined;
-  <>
+const solution = (data: InputData): string =>> {
+  return "";
 };
 
 /* 📤 Output */
-const printResult = (result: any): void =>> {
+const printResult = (result: unknown): void =>> {
   console.log(result);
 };
 
@@ -38,6 +40,7 @@ const printResult = (result: any): void =>> {
   const result = solution(data);
   printResult(result);
 })();
+
 ]],
   },
   h.file_header(),

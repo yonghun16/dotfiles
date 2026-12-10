@@ -102,7 +102,6 @@ function M.oj_header(opts)
       date_node(),
       link_node(3, 1),
       i(4, "풀이 접근 방법"),
-      i(0),
     }, { delimiters = "<>" })
   )
 end

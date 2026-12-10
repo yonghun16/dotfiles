@@ -28,7 +28,6 @@ fn solution(input: String) {
     let mut it = input.split_ascii_whitespace();
     // let n: usize = it.next().unwrap().parse().unwrap();
     // let a: Vec<<i64>> = (0..n).map(|_| it.next().unwrap().parse().unwrap()).collect();
-    <>
 }
 
 /* 📤 Output */
@@ -44,6 +43,7 @@ fn main() {
     solution(input);
     print_result(&mut out);
 }
+
 ]],
   },
   h.file_header(),

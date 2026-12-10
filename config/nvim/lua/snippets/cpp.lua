@@ -28,7 +28,6 @@ void getInputData() {
 
 /* ⚙️ Logic */
 void solution() {
-  <>
 }
 
 /* 📤 Output */
@@ -42,6 +41,7 @@ int main() {
     printResult();
     return 0;
 }
+
 ]],
   },
   h.file_header(),

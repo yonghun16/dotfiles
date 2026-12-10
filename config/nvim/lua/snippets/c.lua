@@ -26,13 +26,13 @@ int main(void) {
     // for (int i = 0; i << n; i++) scanf("%lld", &a[i]);
 
     /* ⚙️ Logic */
-    <>
 
     /* 🚀 Output */
     // printf("%lld\n", ans);
 
     return 0;
 }
+
 ]],
   },
   h.file_header(),
