@@ -9,8 +9,8 @@ return {
 import * as fs from "fs";
 
 /* 📥 Input */
-const filePath: string = fs.existsSync("./input_test.txt")
-  ? "./input_test.txt"
+const filePath: string = fs.existsSync("./input1.txt")
+  ? "./input1.txt"
   : "/dev/stdin";
 
 const input: string[] = fs

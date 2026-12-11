@@ -9,8 +9,8 @@ return {
 const fs = require("fs");
 
 /* 📥 Input */
-const filePath = fs.existsSync("./input_test.txt")
-  ? "./input_test.txt"
+const filePath = fs.existsSync("./input1.txt")
+  ? "./input1.txt"
   : 0;
 
 const input = fs

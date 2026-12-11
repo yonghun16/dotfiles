@@ -12,7 +12,7 @@ import java.util.*;
 public class Main {
     public static void main(String[] args) throws IOException {
         /* 📥 Input */
-        File file = new File("./input_test.txt");
+        File file = new File("./input1.txt");
         BufferedReader br = file.exists()
             ? new BufferedReader(new FileReader(file))
             : new BufferedReader(new InputStreamReader(System.in));

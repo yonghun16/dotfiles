@@ -15,7 +15,7 @@ sys.setrecursionlimit(10**6)
 
 # 📥 Input
 def read_lines() ->> list[bytes]:
-    path = "./input_test.txt"
+    path = "./input1.txt"
     if os.path.exists(path):
         with open(path, "rb") as f:
             return f.read().splitlines()

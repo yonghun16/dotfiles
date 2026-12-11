@@ -14,9 +14,9 @@ using ll = long long;
 
 /* 📥 Input */
 void getInputData() {
-    if (FILE* fp = fopen("./input_test.txt", "r")) {
+    if (FILE* fp = fopen("./input1.txt", "r")) {
         fclose(fp);
-        freopen("./input_test.txt", "r", stdin);
+        freopen("./input1.txt", "r", stdin);
     }
     ios::sync_with_stdio(false);
     cin.tie(nullptr);

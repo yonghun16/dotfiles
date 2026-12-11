@@ -14,10 +14,10 @@ typedef long long ll;
 
 int main(void) {
     /* 📥 Input */
-    FILE* fp = fopen("./input_test.txt", "r");
+    FILE* fp = fopen("./input1.txt", "r");
     if (fp) {
         fclose(fp);
-        freopen("./input_test.txt", "r", stdin);
+        freopen("./input1.txt", "r", stdin);
     }
 
     // int n;

@@ -12,7 +12,7 @@ return {
 use std::io::{self, BufWriter, Read, Write};
 
 fn read_input() ->> String {
-    std::fs::read_to_string("./input_test.txt").unwrap_or_else(|_| {
+    std::fs::read_to_string("./input1.txt").unwrap_or_else(|_| {
         let mut s = String::new();
         io::stdin().read_to_string(&mut s).unwrap();
         s
