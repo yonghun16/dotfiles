@@ -13,13 +13,13 @@ return {
 typedef long long ll;
 
 int main(void) {
+    /* 📥 Input */
     FILE* fp = fopen("./input_test.txt", "r");
     if (fp) {
         fclose(fp);
         freopen("./input_test.txt", "r", stdin);
     }
 
-    /* 📥 Input */
     // int n;
     // scanf("%d", &n);
     // ll* a = malloc(sizeof(ll) * n);

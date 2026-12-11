@@ -11,6 +11,7 @@ import java.util.*;
 
 public class Main {
     public static void main(String[] args) throws IOException {
+        /* 📥 Input */
         File file = new File("./input_test.txt");
         BufferedReader br = file.exists()
             ? new BufferedReader(new FileReader(file))
@@ -18,7 +19,6 @@ public class Main {
         StringTokenizer st;
         StringBuilder sb = new StringBuilder();
 
-        /* 📥 Input */
         // int n = Integer.parseInt(br.readLine());
         // st = new StringTokenizer(br.readLine());
         // List<<Integer>> a = new ArrayList<<>>();

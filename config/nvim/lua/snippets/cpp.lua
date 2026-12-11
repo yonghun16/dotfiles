@@ -8,8 +8,8 @@ return {
 
 #include <<cstdio>>
 #include <<iostream>>
-using namespace std;
 
+using namespace std;
 using ll = long long;
 
 /* 📥 Input */

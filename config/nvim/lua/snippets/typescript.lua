@@ -8,6 +8,7 @@ return {
 
 import * as fs from "fs";
 
+/* 📥 Input */
 const filePath: string = fs.existsSync("./input_test.txt")
   ? "./input_test.txt"
   : "/dev/stdin";
@@ -17,7 +18,6 @@ const input: string[] = fs
   .trim()
   .split(/\r?\n+/);
 
-/* 📥 Input */
 type InputData = {};
 
 const getInputData = (lines: string[]): InputData =>> {

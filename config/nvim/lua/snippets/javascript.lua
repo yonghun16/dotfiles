@@ -8,6 +8,7 @@ return {
 
 const fs = require("fs");
 
+/* 📥 Input */
 const filePath = fs.existsSync("./input_test.txt")
   ? "./input_test.txt"
   : 0;
@@ -17,7 +18,6 @@ const input = fs
   .trim()
   .split(/\r?\n+/);
 
-/* 📥 Input */
 const getInputData = () =>> {
 };
 

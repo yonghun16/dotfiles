@@ -8,6 +8,7 @@ return {
 
 #![allow(unused)]
 
+/* 📥 Input */
 use std::io::{self, BufWriter, Read, Write};
 
 fn read_input() ->> String {
@@ -18,7 +19,6 @@ fn read_input() ->> String {
     })
 }
 
-/* 📥 Input */
 fn get_input_data() ->> String {
     read_input()
 }
