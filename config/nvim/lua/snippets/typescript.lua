@@ -36,7 +36,7 @@ const printResult = (result: unknown): void =>> {
 
 /* 🚀 Run Program */
 (() =>> {
-  const data = getInputData();
+  const data = getInputData(input);
   const result = solution(data);
   printResult(result);
 })();

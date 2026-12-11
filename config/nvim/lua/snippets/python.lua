@@ -10,17 +10,20 @@ return {
 import os
 import sys
 
-if os.path.exists("./input_test.txt"):
-    sys.stdin = open("./input_test.txt", "r", encoding="utf-8")  # noqa: SIM115
-
-input = sys.stdin.readline
 sys.setrecursionlimit(10**6)
 
 
 # 📥 Input
+def read_lines() ->> list[bytes]:
+    path = "./input_test.txt"
+    if os.path.exists(path):
+        with open(path, "rb") as f:
+            return f.read().splitlines()
+    return sys.stdin.buffer.read().splitlines()
+
+
 def get_input_data() ->> tuple:
-    # n = int(input())
-    # arr = list(map(int, input().split()))
+    lines = read_lines()
     return ()
 
 
@@ -28,9 +31,10 @@ def get_input_data() ->> tuple:
 def solution(data: tuple):
     pass
 
+
 # 📤 Output
 def print_result(result) ->> None:
-    pass
+    print(result)
 
 
 # 🚀 Run Program
@@ -38,7 +42,6 @@ if __name__ == "__main__":
     data = get_input_data()
     result = solution(data)
     print_result(result)
-
 ]],
   },
   h.file_header { comment = "hash" },
