@@ -1,0 +1,12 @@
+    "vim.leader": ",",
+    "vim.useSystemClipboard": true,
+    "vim.normalModeKeyBindingsNonRecursive": [
+      {
+        "before": ["<leader>", "a"],
+        "commands": ["code-runner.run"]
+      },
+      {
+        "before": ["<leader>", "/"],
+        "after": ["*", "N"]
+      }
+    ]
