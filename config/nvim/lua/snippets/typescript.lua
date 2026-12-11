@@ -3,7 +3,7 @@ local h = require "snip_utils.header"
 
 return {
   h.oj_header {
-    tag = "TypeScript",
+    tag = "TS",
     body = [[
 
 import * as fs from "fs";

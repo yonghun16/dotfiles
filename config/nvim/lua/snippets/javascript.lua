@@ -3,7 +3,7 @@ local h = require "snip_utils.header"
 
 return {
   h.oj_header {
-    tag = "JavaScript",
+    tag = "JS",
     body = [[
 
 const fs = require("fs");
