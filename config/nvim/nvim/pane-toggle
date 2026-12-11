@@ -1,0 +1,33 @@
+#!/bin/sh
+# 사용법: pane-toggle <숨김창이름> <h|v> <작업경로>
+BASE="$1"
+DIR="$2"
+CWD="${3:-$HOME}"
+
+# 세션마다 별도의 숨김 창과 상태 파일을 쓰도록 세션 이름을 붙임
+SESS=$(tmux display -p '#{session_name}' | tr -c 'A-Za-z0-9_-' '_')
+NAME="${BASE}-${SESS}"
+STATE="${TMPDIR:-/tmp}/pane_toggle_$NAME"
+
+if [ "$DIR" = "v" ]; then SPLIT="-v"; else SPLIT="-h"; fi
+
+cur_win=$(tmux display -p '#{window_id}')
+pane=$(cat "$STATE" 2>/dev/null)
+
+# 저장된 pane이 없거나 사라졌으면 새로 만들기
+if [ -n "$pane" ] && ! tmux list-panes -a -F '#{pane_id}' | grep -qx "$pane"; then
+    pane=""
+fi
+
+if [ -z "$pane" ]; then
+    tmux split-window $SPLIT -c "$CWD" -l 40% -P -F '#{pane_id}' >"$STATE"
+    exit 0
+fi
+
+pane_win=$(tmux display -p -t "$pane" '#{window_id}')
+
+if [ "$pane_win" = "$cur_win" ]; then
+    tmux break-pane -d -s "$pane" -n "$NAME"
+else
+    tmux join-pane $SPLIT -l 40% -s "$pane"
+fi
