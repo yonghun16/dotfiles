@@ -9,25 +9,27 @@ return {
 const fs = require("fs");
 
 /* 📥 Input */
-const filePath = fs.existsSync("./input1.txt")
-  ? "./input1.txt"
-  : 0;
-
-const input = fs
-  .readFileSync(filePath, "utf-8")
-  .trim()
-  .split(/\r?\n+/);
+const filePath = fs.existsSync("./input1.txt") ? "./input1.txt" : 0;
+const input = fs.readFileSync(filePath, "utf-8")
 
 const getInputData = () =>> {
+  let lines = input.trim().split(/\r?\n+/);
 };
 
 /* ⚙️ Logic */
-const solution = () =>> {
+  const solution = () =>> {
 };
+
+/* 📤 Output */
+const printResult = (result) =>> {
+  console.log(result);
+};
+
 
 /* 🚀 Run Program */
 (() =>> {
-  solution(getInputData());
+  const data = getInputData(input);
+  printResult(solution(data));
 })();
 
 ]],
