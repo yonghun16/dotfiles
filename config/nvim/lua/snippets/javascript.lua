@@ -9,8 +9,8 @@ return {
 const fs = require("fs");
 
 /* 📥 Input */
-const filePath = fs.existsSync("./input1.txt") ? "./input1.txt" : 0;
-const input = fs.readFileSync(filePath, "utf-8")
+const path = fs.existsSync("./input1.txt") ? "./input1.txt" : 0;
+const input = fs.readFileSync(path, "utf-8")
 
 const getInputData = () =>> {
   let lines = input.trim().split(/\r?\n+/);
