@@ -9,8 +9,9 @@ return {
 import * as fs from "fs";
 
 /* 📥 Input */
-const path: string | number = fs.existsSync("./input1.txt")
-  ? "./input1.txt"
+const filePath: string = "./input1.txt";
+const path: string | number = fs.existsSync(filePath)
+  ? filePath
   : 0;
 const input: string = fs.readFileSync(path, "utf-8");
 

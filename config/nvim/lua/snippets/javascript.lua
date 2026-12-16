@@ -9,7 +9,8 @@ return {
 const fs = require("fs");
 
 /* 📥 Input */
-const path = fs.existsSync("./input1.txt") ? "./input1.txt" : 0;
+const filePath = "./input1.txt";
+const path = fs.existsSync(filePath) ? filePath : 0;
 const input = fs.readFileSync(path, "utf-8")
 
 const getInputData = () =>> {
