@@ -6,7 +6,8 @@ return {
     tag = "TS",
     body = [[
 
-import * as fs from "fs";
+declare const require: (name: string) =>> any;
+const fs: any = require("fs");
 
 /* 📥 Input */
 const filePath: string = "./input1.txt";
