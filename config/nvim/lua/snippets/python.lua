@@ -14,7 +14,7 @@ sys.setrecursionlimit(10**6)
 
 
 # 📥 Input
-def read_lines() ->> list[str]:
+def read_input_lines() ->> list[str]:
     file_path = "./input1.txt"
     if os.path.exists(file_path):
         with open(file_path, "r", encoding="utf-8") as f:
@@ -23,7 +23,7 @@ def read_lines() ->> list[str]:
 
 
 def get_input_data() ->> tuple:
-    lines = read_lines()
+    lines = read_input_lines()
     return ()
 
 
