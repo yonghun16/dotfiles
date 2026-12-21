@@ -9,6 +9,7 @@ return {
 
 import os
 import sys
+from typing import NamedTuple
 
 sys.setrecursionlimit(10**6)
 
@@ -21,14 +22,16 @@ def read_input_lines() ->> list[str]:
             return f.read().splitlines()
     return sys.stdin.read().splitlines()
 
+class InputData(NamedTuple):
+    pass
 
-def get_input_data() ->> tuple:
+def get_input_data() ->> InputData:
     lines = read_input_lines()
-    return ()
+    return InputData()
 
 
 # ⚙️ Logic
-def solution(data: tuple):
+def solution(data: InputData) ->> str:
     pass
 
 
