@@ -12,12 +12,12 @@ const fs: any = require("fs");
 /* 📥 Input */
 const filePath: string = "./input1.txt";
 const path: string | number = fs.existsSync(filePath) ? filePath : 0;
-const inputLines: string = fs.readFileSync(path, "utf-8");
+const rawInput: string = fs.readFileSync(path, "utf-8");
 
 type InputData = {};
 
-const getInputData = (inputLines: string): InputData =>> {
-  const lines: string[] = inputLines.trim().split(/\r?\n+/);
+const getInputData = (input: string): InputData =>> {
+  const lines: string[] = input.trim().split(/\r?\n+/);
   return {};
 };
 
@@ -33,7 +33,7 @@ const printResult = (result: unknown): void =>> {
 
 /* 🚀 Run Program */
 (() =>> {
-  const data = getInputData(inputLines);
+  const data = getInputData(rawInput);
   printResult(solution(data));
 })();
 

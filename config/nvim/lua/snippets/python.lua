@@ -15,18 +15,18 @@ sys.setrecursionlimit(10**6)
 
 
 # 📥 Input
-def read_input_lines() ->> list[str]:
+def read_raw_input() ->> str:
     file_path = "./input1.txt"
     if os.path.exists(file_path):
         with open(file_path, "r", encoding="utf-8") as f:
-            return f.read().splitlines()
-    return sys.stdin.read().splitlines()
+            return f.read()
+    return sys.stdin.read()
 
 class InputData(NamedTuple):
     pass
 
 def get_input_data() ->> InputData:
-    lines = read_input_lines()
+    lines = read_raw_input().splitlines()
     return InputData()
 
 
