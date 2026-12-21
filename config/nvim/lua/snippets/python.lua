@@ -26,7 +26,7 @@ class InputData(NamedTuple):
     pass
 
 def get_input_data() ->> InputData:
-    lines = read_raw_input().splitlines()
+    lines = read_raw_input()
     return InputData()
 
 

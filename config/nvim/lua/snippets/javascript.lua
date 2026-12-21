@@ -14,11 +14,11 @@ const path = fs.existsSync(filePath) ? filePath : 0;
 const rawInput = fs.readFileSync(path, "utf-8")
 
 const getInputData = (input) =>> {
-  let lines = input.trim().split(/\r?\n+/);
+  const lines = input
 };
 
 /* ⚙️ Logic */
-  const solution = () =>> {
+  const solution = (data) =>> {
 };
 
 /* 📤 Output */

@@ -17,7 +17,7 @@ const rawInput: string = fs.readFileSync(path, "utf-8");
 type InputData = {};
 
 const getInputData = (input: string): InputData =>> {
-  const lines: string[] = input.trim().split(/\r?\n+/);
+  const lines: string[] = input
   return {};
 };
 
