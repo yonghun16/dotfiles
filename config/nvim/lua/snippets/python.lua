@@ -36,7 +36,7 @@ def solution(data: InputData) ->> str:
 
 
 # 📤 Output
-def print_result(result) ->> None:
+def print_result(result: str) ->> None:
     print(result)
 
 

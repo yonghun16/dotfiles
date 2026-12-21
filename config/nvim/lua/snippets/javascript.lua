@@ -11,10 +11,10 @@ const fs = require("fs");
 /* 📥 Input */
 const filePath = "./input1.txt";
 const path = fs.existsSync(filePath) ? filePath : 0;
-const inputLines = fs.readFileSync(path, "utf-8")
+const rawInput = fs.readFileSync(path, "utf-8")
 
-const getInputData = () =>> {
-  let lines = inputLines.trim().split(/\r?\n+/);
+const getInputData = (input) =>> {
+  let lines = input.trim().split(/\r?\n+/);
 };
 
 /* ⚙️ Logic */
@@ -29,7 +29,7 @@ const printResult = (result) =>> {
 
 /* 🚀 Run Program */
 (() =>> {
-  const data = getInputData(inputLines);
+  const data = getInputData(rawInput);
   printResult(solution(data));
 })();
 

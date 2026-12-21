@@ -22,8 +22,8 @@ const getInputData = (input: string): InputData =>> {
 };
 
 /* ⚙️ Logic */
-const solution = (data: InputData): string =>> {
-  return "";
+const solution = (data: InputData): unknown =>> {
+  return ;
 };
 
 /* 📤 Output */
